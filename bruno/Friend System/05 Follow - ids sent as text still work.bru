@@ -1,0 +1,28 @@
+meta {
+  name: Follow - ids sent as text still work
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/friendships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": "{{userAId}}",
+    "friend_id": "{{userCId}}"
+  }
+}
+
+tests {
+  test("returns 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("ids come back as numbers", function() {
+    expect(res.body.friend_id).to.equal(bru.getVar("userCId"));
+  });
+}

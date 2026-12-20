@@ -1,0 +1,21 @@
+meta {
+  name: Unfollow - not following
+  type: http
+  seq: 20
+}
+
+delete {
+  url: {{baseUrl}}/users/{{userAId}}/friends/{{userBId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("error message is correct", function() {
+    expect(res.body.error).to.equal("You do not follow this user");
+  });
+}

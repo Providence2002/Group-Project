@@ -1,0 +1,28 @@
+meta {
+  name: Follow - user does not exist
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/friendships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{missingId}},
+    "friend_id": {{userAId}}
+  }
+}
+
+tests {
+  test("returns 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("says which user is missing", function() {
+    expect(res.body.error).to.equal("User " + bru.getVar("missingId") + " does not exist");
+  });
+}
