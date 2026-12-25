@@ -27,14 +27,14 @@ def rows(sql, values=()):
     db.close()
     return result
 
-
 def save(sql, values=()):
     db = connect()
-    cursor = db.execute(sql, values)
-    db.commit()
-    new_id = cursor.lastrowid
-    db.close()
-    return new_id
+    try:
+        cursor = db.execute(sql, values)
+        db.commit()
+        return cursor.lastrowid
+    finally:
+        db.close()
 
 def record_exists(table, column, value):
     allowed = {("Users", "User_ID"), ("Games", "Game_ID")}
