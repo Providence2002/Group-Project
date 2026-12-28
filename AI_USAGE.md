@@ -16,6 +16,11 @@ member adds their own section below.
 
 ### My own contribution
 
-<!-- Osama: write 2-3 sentences in your own words here before submission:
-what you decided, checked or changed yourself (e.g. asking for the code to be
-checked before committing, choosing which schema the group should use). -->
+I took on the friend system for the group and directed how it should work with
+our relational design. I used Claude to generate the code, `schema.sql` and the
+Bruno tests, and asked for everything to be checked before committing, which
+caught several mistakes (ids such as `true` and `1.5` being accepted, and a
+comment wrongly claiming the code had been reviewed). I raised it with the group
+when Ubay's `schema.sql` did not match `Gaming.py`, approved keeping the fuller
+`add_friend` when merging with `main`, and had the setup tested on fresh
+installs before opening the pull request.
