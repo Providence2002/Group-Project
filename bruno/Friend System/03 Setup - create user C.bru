@@ -1,0 +1,35 @@
+meta {
+  name: Setup - create user C
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "userc_{{stamp}}",
+    "email": "userc_{{stamp}}@test.com"
+  }
+}
+
+script:post-response {
+  bru.setVar("userCId", res.body.User_ID);
+  bru.setVar("userCName", res.body.Username);
+  // C is the newest user, so this id cannot exist yet
+  bru.setVar("missingId", res.body.User_ID + 1000);
+}
+
+tests {
+  test("returns 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("returns a User_ID", function() {
+    expect(res.body.User_ID).to.be.a("number");
+  });
+}

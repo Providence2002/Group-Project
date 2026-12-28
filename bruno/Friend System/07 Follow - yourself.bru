@@ -1,0 +1,28 @@
+meta {
+  name: Follow - yourself
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/friendships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{userAId}},
+    "friend_id": {{userAId}}
+  }
+}
+
+tests {
+  test("returns 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("error message is correct", function() {
+    expect(res.body.error).to.equal("You cannot follow yourself");
+  });
+}

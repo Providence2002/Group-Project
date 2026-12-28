@@ -1,0 +1,21 @@
+meta {
+  name: Unfollow - user does not exist
+  type: http
+  seq: 21
+}
+
+delete {
+  url: {{baseUrl}}/users/{{missingId}}/friends/{{userAId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 404", function() {
+    expect(res.status).to.equal(404);
+  });
+
+  test("says user is missing", function() {
+    expect(res.body.error).to.equal("User " + bru.getVar("missingId") + " does not exist");
+  });
+}

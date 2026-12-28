@@ -1,0 +1,26 @@
+meta {
+  name: List all friendships
+  type: http
+  seq: 18
+}
+
+get {
+  url: {{baseUrl}}/friendships
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("is a list", function() {
+    expect(res.body).to.be.an("array");
+  });
+
+  test("includes A follows B", function() {
+    const a = bru.getVar("userAId"), b = bru.getVar("userBId");
+    expect(res.body.some(r => r.User_ID === a && r.Friend_ID === b)).to.equal(true);
+  });
+}

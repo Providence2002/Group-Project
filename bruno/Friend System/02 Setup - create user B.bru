@@ -1,0 +1,33 @@
+meta {
+  name: Setup - create user B
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/users
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "userb_{{stamp}}",
+    "email": "userb_{{stamp}}@test.com"
+  }
+}
+
+script:post-response {
+  bru.setVar("userBId", res.body.User_ID);
+  bru.setVar("userBName", res.body.Username);
+}
+
+tests {
+  test("returns 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("returns a User_ID", function() {
+    expect(res.body.User_ID).to.be.a("number");
+  });
+}

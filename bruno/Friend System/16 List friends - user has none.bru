@@ -1,0 +1,22 @@
+meta {
+  name: List friends - user has none
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/users/{{userBId}}/friends
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("count is 0", function() {
+    expect(res.body.count).to.equal(0);
+    expect(res.body.friends).to.eql([]);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Unfollow - success
+  type: http
+  seq: 19
+}
+
+delete {
+  url: {{baseUrl}}/users/{{userAId}}/friends/{{userBId}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 204", function() {
+    expect(res.status).to.equal(204);
+  });
+
+  test("body is empty", function() {
+    expect(res.body === "" || res.body === undefined || res.body === null).to.equal(true);
+  });
+}

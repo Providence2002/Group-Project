@@ -1,0 +1,29 @@
+meta {
+  name: List friends - success
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/users/{{userAId}}/friends
+  body: none
+  auth: none
+}
+
+tests {
+  test("returns 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("follows exactly 2 users", function() {
+    expect(res.body.count).to.equal(2);
+    expect(res.body.friends).to.have.lengthOf(2);
+  });
+
+  test("list has B then C with usernames", function() {
+    const f = res.body.friends;
+    expect(f[0].User_ID).to.equal(bru.getVar("userBId"));
+    expect(f[0].Username).to.equal(bru.getVar("userBName"));
+    expect(f[1].User_ID).to.equal(bru.getVar("userCId"));
+  });
+}

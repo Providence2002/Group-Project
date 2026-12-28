@@ -1,0 +1,28 @@
+meta {
+  name: Follow - already following
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/friendships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{userAId}},
+    "friend_id": {{userBId}}
+  }
+}
+
+tests {
+  test("returns 409", function() {
+    expect(res.status).to.equal(409);
+  });
+
+  test("error message is correct", function() {
+    expect(res.body.error).to.equal("You already follow this user");
+  });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Follow - success
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/friendships
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "user_id": {{userAId}},
+    "friend_id": {{userBId}}
+  }
+}
+
+tests {
+  test("returns 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("confirms the follow", function() {
+    expect(res.body.message).to.equal("Now following user");
+    expect(res.body.user_id).to.equal(bru.getVar("userAId"));
+    expect(res.body.friend_id).to.equal(bru.getVar("userBId"));
+  });
+}
